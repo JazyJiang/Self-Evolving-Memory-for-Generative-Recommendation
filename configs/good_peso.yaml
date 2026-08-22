@@ -1,0 +1,71 @@
+# PESO-Pure-TIGER experiment config
+# Continual LoRA (KL-divergence) adapted for T5-small (60M params, 84 LoRA modules)
+#
+# Key design rationale vs PESO paper (LLaMA-3.2-1B):
+#   - T5-small is ~17× smaller than LLaMA-1B → higher LR for LoRA convergence
+#   - LoRA only (no modules_to_save) → ~1.4% trainable params
+#   - 84 LoRA target modules across encoder + decoder
+#   - Adaptive LR: 0.1× base for stages 1+ (PESO mechanism preserved)
+#
+# Hyperparams worth tuning per dataset:
+#   - continual_loss_weight (KL regularization strength)
+#   - learning_rate / epochs
+
+strategy: t5_seq2seq
+
+global:
+  seed: 42
+
+train:
+  optim: adamw_torch
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.01
+  weight_decay: 0.001
+  learning_rate: 0.003      # LoRA typically tolerates higher LR than full FT (ref: 3e-4 for T5 full FT)
+  epochs: 20                  # LoRA converges faster than full FT (ref: 80 epochs for T5 full FT)
+  per_device_batch_size: 512
+  gradient_accumulation_steps: 1
+  logging_step: 10
+  save_and_eval_strategy: epoch
+  save_and_eval_steps: 1000
+  model_max_length: 256
+  dataloader_num_workers: 16
+
+dataset:
+  tasks: seqrec
+  max_his_len: 10             # consistent with existing memory_dev CL baselines
+  only_train_response: false
+  train_prompt_sample_num: "1"
+  train_data_sample_num: "-1"
+  valid_prompt_id: 0
+  sample_valid: true
+  valid_prompt_sample_num: 2
+  user_col: user_id
+  rating_threshold: 3.0
+
+model:
+  t5_seq2seq:
+    base_model: google-t5/t5-small
+    tokenizer_max_length: 512
+    init_from: ""
+
+pkm:
+  t5_seq2seq:
+    pk_is_enabled: false
+
+routing:
+  enabled: false
+
+continual:
+  method: peso
+  stage_id: 0
+  num_blocks: 4              # 4 training stages (D0–D3); LoRA state carries forward via lora_state.pt
+  continual_loss_weight: 1.0  # KL regularization against previous adapters (PESO paper used 2.0 for LLaMA-1B)
+  lora_r: 8
+  lora_alpha: 16              # scaling = alpha / r = 2
+  lora_dropout: 0.05
+  peso_option: kldiv_latest   # KL against latest previous adapter only
+  use_early_stopping: true
+  early_stopping_patience: 5
+  early_stopping_min_epochs: 10
+  early_stopping_threshold: 1e-4

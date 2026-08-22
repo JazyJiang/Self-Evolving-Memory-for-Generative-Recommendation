@@ -1,0 +1,59 @@
+# Logs / data
+*.log
+*.csv
+*.json
+*.jsonl
+*.csv.gz
+*.json.gz
+
+# Model / checkpoints
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.model
+*.safetensors
+ckpt/
+RQ-VAE/checkpoints/
+
+# Generated datasets
+data/D0/
+data/D1/
+data/D2/
+data/D3/
+data/D4/
+data/Replay-TIGER_D1/
+data/Replay-TIGER_D2/
+data/Replay-TIGER_D3/
+
+# Middle / temp
+*.npy
+*.npz
+*.pkl
+*.pickle
+data/meta_temp.npy
+data/info/
+raw_data/*.json
+
+# Pycache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Image
+*.png
+
+# TensorBoard event files
+**/events.out.tfevents.*
+
+# Cache
+.cache/
+
+# Results
+results/
+
+# Env
+.bashrc
+
+# Experiment logs
+log/

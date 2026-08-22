@@ -1,0 +1,65 @@
+# LSAT-Pure-TIGER experiment config (LoRA edition)
+# Dual LoRA: long adapter (inherited + KL reg) + short adapter (from-scratch)
+# Original paper: CIKM 2024, lora_r=8, alpha=16, target=q_proj,v_proj on LLaMA-7B
+# Adapted here for T5-small with q/k/v/o + wo targets on encoder+decoder
+
+strategy: t5_seq2seq
+
+global:
+  seed: 42
+
+train:
+  optim: adamw_torch
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.01
+  weight_decay: 0.001
+  learning_rate: 0.0025
+  epochs: 20
+  per_device_batch_size: 384
+  gradient_accumulation_steps: 1
+  logging_step: 10
+  save_and_eval_strategy: "no"
+  save_and_eval_steps: 1000
+  model_max_length: 256
+  dataloader_num_workers: 16
+
+dataset:
+  tasks: seqrec
+  max_his_len: 10
+  only_train_response: false
+  train_prompt_sample_num: "1"
+  train_data_sample_num: "-1"
+  valid_prompt_id: 0
+  sample_valid: true
+  valid_prompt_sample_num: 2
+  user_col: user_id
+  rating_threshold: 3.0
+
+model:
+  t5_seq2seq:
+    base_model: google-t5/t5-small
+    tokenizer_max_length: 512
+    init_from: ""
+
+pkm:
+  t5_seq2seq:
+    pk_is_enabled: false
+
+routing:
+  enabled: false
+
+continual:
+  method: lsat
+  stage_id: 0
+  lsat_branch: short
+  lsat_long_window_mode: rolling_expand
+  lsat_merge_mode: en
+  lsat_alpha_grid: "0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0"
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  continual_loss_weight: 1.0
+  use_early_stopping: true
+  early_stopping_patience: 5
+  early_stopping_min_epochs: 10
+  early_stopping_threshold: 1e-4
