@@ -6,29 +6,6 @@
 Generative Recommendation* (LION), a continual-learning framework for
 generative sequential recommendation.
 
-## Generative AI Disclosure
-
-In line with the venue's policy on generative AI tools, the authors disclose
-the following use of GenAI assistance during the preparation of this work:
-
-- **Paper.** A general-purpose large language model was used for language
-  polishing, grammatical correction, and minor restructuring of selected
-  passages of the manuscript. All scientific claims, experimental design,
-  results, analyses, and conclusions are the authors' own and have been
-  verified by the authors.
-- **Code.** A general-purpose large language model was used as a coding
-  assistant for boilerplate generation (configuration parsing, logging
-  scaffolding, multi-GPU sweep orchestration, result extraction utilities)
-  and for refactoring suggestions. All core algorithmic implementations
-  (Product-Key Memory, cross-attention routing, auxiliary prediction head,
-  continual LoRA variants, baseline reproductions) were reviewed,
-  integrated, and tested by the authors, who take full responsibility for
-  the correctness of the released code.
-
-No data, identifying information, or proprietary content was uploaded to
-any third-party service in a way that would violate the venue's
-double-blind review policy.
-
 ---
 
 ## 1. Overview
