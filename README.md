@@ -1,5 +1,32 @@
-# Continual Learning for Generative Sequential Recommendation
+# Self-Evolving Memory for Generative Recommendation
 
+[![arXiv](https://img.shields.io/badge/arXiv-2609.15598-b31b1b.svg)](https://arxiv.org/abs/2609.15598)
+
+**[CIKM 2026]** Official implementation of *Self-Evolving Memory for
+Generative Recommendation* (LION), a continual-learning framework for
+generative sequential recommendation.
+
+**Paper:** [arXiv:2609.15598](https://arxiv.org/abs/2609.15598)
+
+**Authors:** Xinyu Lin, Zhuosong Jiang, Zixiao Suo, Siqin Wang, Hanqing Zeng,
+Hanchao Yu, Yinglong Xia, Jiang Zhang, Aashu Singh, Fei Liu, Wenjie Wang,
+Fuli Feng, Yang Song, Qifan Wang, Tat-Seng Chua
+
+## Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@article{lin2026selfevolving,
+  title   = {Self-Evolving Memory for Generative Recommendation},
+  author  = {Lin, Xinyu and Jiang, Zhuosong and Suo, Zixiao and Wang, Siqin and
+             Zeng, Hanqing and Yu, Hanchao and Xia, Yinglong and Zhang, Jiang and
+             Singh, Aashu and Liu, Fei and Wang, Wenjie and Feng, Fuli and
+             Song, Yang and Wang, Qifan and Chua, Tat-Seng},
+  journal = {arXiv preprint arXiv:2609.15598},
+  year    = {2026}
+}
+```
 
 ## Generative AI Disclosure
 
